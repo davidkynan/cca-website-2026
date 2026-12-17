@@ -18,8 +18,11 @@
 - [x] Confirm how visible the current motion is
 - [x] Change years of service to 20+ in both languages and verify
 - [x] Apply relevant uploaded edits: spacing, statistics size, pricing, text carousel, map, section order, FAQ paragraphs/references and footer CTA
-- [ ] Complete FAQ answers/references — waiting on the Google Doc link
+- [x] Complete FAQ answers/references from the owner’s supplied text (medical-risk comparisons corrected)
 - [ ] Questionnaire link and video carousel — waiting on supplied content; unrelated portrait requests skipped
 - [x] Apply only edits relevant to this page; skip other-page photo requests and already-correct French controls
 - [x] Add visible continuous photo movement and verify reduced-motion behaviour
 - [x] Verify the top line says “FOR OVER 20 YEARS” instead of “SINCE 2007”
+- [x] Add all supplied FAQ sections and citations in English and French; check expandable references and mobile layout
+
+- [ ] Clinic approval of medical wording and source accuracy — bibliographies supplied by owner; not individually verified

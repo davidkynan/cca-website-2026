@@ -9,6 +9,7 @@ import neck from "@/assets/clinic-neck.asset.json";
 import shoulders from "@/assets/clinic-shoulders.asset.json";
 import portrait from "@/assets/simon-portrait.asset.json";
 import { BookingForm } from "@/components/site/BookingForm";
+import { FaqAnswer } from "@/components/site/FaqAnswer";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Header } from "@/components/site/Header";
 import { CountUp, ParallaxImage, ParallaxLayer, Reveal, Tilt } from "@/components/site/motion";
@@ -546,21 +547,7 @@ export function ClinicPage({ c }: { c: Content }) {
                     {f.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-base leading-relaxed text-muted-foreground">
-                    <div className="grid gap-4">
-                      {(f.a.includes("\n\n") ? f.a.split("\n\n") : f.a.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ö])/).reduce<string[]>((paragraphs, sentence, index) => {
-                        if (index % 2 === 0) paragraphs.push(sentence);
-                        else paragraphs[paragraphs.length - 1] += " " + sentence;
-                        return paragraphs;
-                      }, [])).map((paragraph) => <p key={paragraph} className="whitespace-pre-line">{paragraph}</p>)}
-                      {f.references ? (
-                        <details className="border-t border-border pt-4">
-                          <summary className="cursor-pointer font-semibold underline underline-offset-4">{ui.references}</summary>
-                          <ol className="mt-4 list-decimal space-y-3 pl-5">
-                            {f.references.map((reference) => <li key={reference}>{reference}</li>)}
-                          </ol>
-                        </details>
-                      ) : null}
-                    </div>
+                    <FaqAnswer faq={f} referencesLabel={ui.references} />
                   </AccordionContent>
                 </AccordionItem>
               ))}
