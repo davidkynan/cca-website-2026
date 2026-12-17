@@ -99,19 +99,16 @@ export function ClinicPage({ c }: { c: Content }) {
                 </a>
               </div>
             </div>
-            <Tilt max={3}>
-            <ParallaxImage
-              src={heroPhoto.url}
-              alt={ui.heroAlt}
-              width={1600}
-              height={1067}
-              priority
-              strength={100}
-              scale={1.4}
-              className="aspect-[3/2] w-full rounded-[2.5rem] shadow-soft lg:aspect-[4/5]"
-              imgClassName="object-[60%_center]"
-            />
-            </Tilt>
+            <div className="aspect-[3/2] w-full overflow-hidden rounded-[2.5rem] shadow-soft lg:aspect-[4/5]">
+              <img
+                src={heroPhoto.url}
+                alt={ui.heroAlt}
+                width={1600}
+                height={1067}
+                fetchPriority="high"
+                className="h-full w-full scale-[1.4] object-cover object-[60%_center]"
+              />
+            </div>
           </div>
         </section>
 
