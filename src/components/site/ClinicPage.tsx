@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Mail, MapPin, Phone, Quote } from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import assessment from "@/assets/clinic-assessment.asset.json";
@@ -9,6 +9,7 @@ import neck from "@/assets/clinic-neck.asset.json";
 import shoulders from "@/assets/clinic-shoulders.asset.json";
 import portrait from "@/assets/simon-portrait.asset.json";
 import { BookingForm } from "@/components/site/BookingForm";
+import { Testimonials } from "@/components/site/Testimonials";
 import { Header } from "@/components/site/Header";
 import { CountUp, ParallaxImage, ParallaxLayer, Reveal, Tilt } from "@/components/site/motion";
 import {
@@ -34,16 +35,7 @@ function RevealHeading({ children, className }: { children: ReactNode; className
 }
 
 const cta =
-  "inline-flex h-13 items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-brand-foreground transition-colors hover:bg-brand/90";
-
-function initials(name: string) {
-  return name
-    .split(/[\s-]+/)
-    .map((part) => part.charAt(0))
-    .filter((_, i, all) => i === 0 || i === all.length - 1)
-    .join("")
-    .toUpperCase();
-}
+  "inline-flex min-h-13 h-auto text-center items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-brand-foreground transition-colors hover:bg-brand/90";
 
 export function ClinicPage({ c }: { c: Content }) {
   const {
@@ -53,13 +45,11 @@ export function ClinicPage({ c }: { c: Content }) {
     factors,
     services,
     steps,
-    testimonials,
     bio,
     credentials,
     firstVisit,
     initialVisits,
     followUps,
-    cancellation,
     insurers,
     faqs,
   } = c;
@@ -81,7 +71,7 @@ export function ClinicPage({ c }: { c: Content }) {
             strength={-90}
           />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
-            <div>
+            <div className="hero-enter min-w-0">
               <Eyebrow>{ui.tagline}</Eyebrow>
               <h1 className="text-5xl leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-7xl">
                 {ui.heroTitle}
@@ -115,7 +105,8 @@ export function ClinicPage({ c }: { c: Content }) {
               width={1600}
               height={1067}
               priority
-              strength={40}
+              strength={100}
+              scale={1.4}
               className="aspect-[3/2] w-full rounded-[2.5rem] shadow-soft lg:aspect-[4/5]"
               imgClassName="object-[60%_center]"
             />
@@ -136,14 +127,14 @@ export function ClinicPage({ c }: { c: Content }) {
             strength={70}
             className="absolute inset-0 opacity-25"
           />
-          <dl className="relative mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-14 sm:gap-5 lg:grid-cols-4 lg:py-20">
+          <dl className="relative mx-auto grid max-w-6xl box-grid grid-cols-2 px-5 py-14 lg:grid-cols-4 lg:py-20">
             {stats.map((s) => (
               <div
                 key={s.label}
                 className="flex flex-col-reverse gap-2 rounded-3xl border border-ink-foreground/20 bg-ink/60 p-5 text-center backdrop-blur-md sm:p-7"
               >
                 <dt className="text-sm text-ink-muted">{s.label}</dt>
-                <dd className="font-display text-4xl font-semibold tabular-nums sm:text-6xl">
+                <dd className="font-display text-3xl font-semibold tabular-nums sm:text-4xl">
                   <CountUp value={s.value} />
                 </dd>
               </div>
@@ -207,7 +198,7 @@ export function ClinicPage({ c }: { c: Content }) {
             </div>
 
             <h3 className="mt-16 text-2xl font-semibold">{ui.svcHeading}</h3>
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="mt-6 box-grid grid md:grid-cols-2">
               {services.map((s, i) => (
                 <Reveal key={s.title} delay={(i % 2) * 120} className="flex">
                 <Tilt className="flex w-full">
@@ -230,7 +221,7 @@ export function ClinicPage({ c }: { c: Content }) {
               ))}
             </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+            <div className="mt-5 box-grid grid sm:grid-cols-3">
               {[back, neck, smiling].map((photo, i) => (
                 <Tilt key={photo.url}>
                 <ParallaxImage
@@ -315,31 +306,7 @@ export function ClinicPage({ c }: { c: Content }) {
                 {ui.testText}
               </p>
             </div>
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
-              {testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={(i % 2) * 120} className="flex">
-                <Tilt className="flex w-full">
-                <figure className="flex w-full flex-col rounded-3xl border border-ink-foreground/15 bg-ink/40 p-7 sm:p-8">
-                  <Quote className="size-7 text-ink-muted" aria-hidden />
-                  <h3 className="mt-4 text-2xl font-semibold">{t.title}</h3>
-                  <blockquote className="mt-3 grow text-ink-muted">“{t.quote}”</blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3">
-                    <span
-                      aria-hidden
-                      className="grid size-11 shrink-0 place-items-center rounded-full bg-ink-foreground text-sm font-semibold text-ink"
-                    >
-                      {initials(t.name)}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-semibold">{t.name}</span>
-                      <span className="block text-sm text-ink-muted">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-                </Tilt>
-                </Reveal>
-              ))}
-            </div>
+            <Testimonials c={c} />
           </div>
         </section>
 
@@ -360,6 +327,8 @@ export function ClinicPage({ c }: { c: Content }) {
                 imgClassName="object-top"
               />
               </Tilt>
+              <p className="mt-5 font-display text-xl font-semibold">{ui.doctorName}</p>
+              <p className="mt-1 text-muted-foreground">{ui.doctorRole}</p>
               <h3 className="mt-8 text-xl font-semibold">{ui.trusted}</h3>
               <ul className="mt-4 grid gap-3 text-sm">
                 {credentials.map((c) => (
@@ -404,7 +373,7 @@ export function ClinicPage({ c }: { c: Content }) {
             <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.priceTitle}</RevealHeading>
 
             <h3 className="mt-12 text-2xl font-semibold">{ui.initialTitle}</h3>
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
+            <div className="mt-5 box-grid grid md:grid-cols-2">
               {initialVisits.map((v) => (
                 <Reveal key={v.title} className="flex">
                 <Tilt className="flex w-full">
@@ -415,7 +384,7 @@ export function ClinicPage({ c }: { c: Content }) {
                       : "w-full rounded-3xl bg-card p-7 sm:p-8"
                   }
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <h4 className="font-display text-2xl font-semibold">{v.title}</h4>
                       <p className="mt-1 text-sm opacity-75">{v.duration}</p>
@@ -441,7 +410,7 @@ export function ClinicPage({ c }: { c: Content }) {
               ))}
             </div>
 
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
+            <div className="mt-5 box-grid grid md:grid-cols-2">
               <article className="rounded-3xl bg-card p-7 sm:p-8">
                 <h3 className="text-2xl font-semibold">{ui.followTitle}</h3>
                 <ul className="mt-5 grid gap-4">
@@ -477,21 +446,7 @@ export function ClinicPage({ c }: { c: Content }) {
               </article>
             </div>
 
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
-              <article className="rounded-3xl border border-border p-7 sm:p-8">
-                <h3 className="text-2xl font-semibold">{ui.cancelTitle}</h3>
-                <p className="mt-3 text-muted-foreground">
-                  {ui.cancelIntro}
-                </p>
-                <ul className="mt-4 grid list-disc gap-1.5 pl-5">
-                  {cancellation.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-sm text-muted-foreground">
-                  {ui.cancelNote}
-                </p>
-              </article>
+            <div className="mt-5 box-grid grid md:grid-cols-2">
               <article className="rounded-3xl border border-border p-7 sm:p-8">
                 <h3 className="text-2xl font-semibold">{ui.formsTitle}</h3>
                 <p className="mt-3 text-muted-foreground">
@@ -509,27 +464,16 @@ export function ClinicPage({ c }: { c: Content }) {
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
+        {/* Visit the clinic */}
+        <section id="visit" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-2">
             <div>
-              <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.faqTitle}</RevealHeading>
-              <p className="mt-5 text-lg text-muted-foreground">
-                {ui.faqText}
-              </p>
+              <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.visitTitle}</RevealHeading>
+              <p className="mt-5 text-lg text-muted-foreground">{ui.visitText}</p>
+              <p className="mt-6 flex items-center gap-3"><MapPin className="size-5 shrink-0 text-brand" aria-hidden />{c.address}</p>
+              <a href={clinic.mapUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 font-semibold text-brand underline underline-offset-4">{ui.mapLink}<ArrowRight className="size-4" aria-hidden /></a>
             </div>
-            <Accordion type="single" collapsible className="w-full">
-              {faqs.map((f) => (
-                <AccordionItem key={f.q} value={f.q}>
-                  <AccordionTrigger className="py-5 text-left font-display text-xl font-semibold">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-base leading-relaxed text-muted-foreground">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <iframe title={ui.mapTitle} src="https://www.google.com/maps?q=2228+St-Antoine+Ouest+Montreal+QC+H3J+1A7&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-80 w-full rounded-3xl border border-border sm:h-96" />
           </div>
         </section>
 
@@ -585,9 +529,52 @@ export function ClinicPage({ c }: { c: Content }) {
             </Reveal>
           </div>
         </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
+            <div>
+              <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.faqTitle}</RevealHeading>
+              <p className="mt-5 text-lg text-muted-foreground">
+                {ui.faqText}
+              </p>
+            </div>
+            <Accordion type="single" collapsible className="w-full">
+              {faqs.map((f) => (
+                <AccordionItem key={f.q} value={f.q}>
+                  <AccordionTrigger className="py-5 text-left font-display text-xl font-semibold">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                    <div className="grid gap-4">
+                      {(f.a.includes("\n\n") ? f.a.split("\n\n") : f.a.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ö])/).reduce<string[]>((paragraphs, sentence, index) => {
+                        if (index % 2 === 0) paragraphs.push(sentence);
+                        else paragraphs[paragraphs.length - 1] += " " + sentence;
+                        return paragraphs;
+                      }, [])).map((paragraph) => <p key={paragraph} className="whitespace-pre-line">{paragraph}</p>)}
+                      {f.references ? (
+                        <details className="border-t border-border pt-4">
+                          <summary className="cursor-pointer font-semibold underline underline-offset-4">{ui.references}</summary>
+                          <ol className="mt-4 list-decimal space-y-3 pl-5">
+                            {f.references.map((reference) => <li key={reference}>{reference}</li>)}
+                          </ol>
+                        </details>
+                      ) : null}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
       </main>
 
       <footer className="bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-6xl px-5 pt-14 text-center">
+          <h2 className="text-3xl font-semibold">{ui.footerTitle}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-ink-muted">{ui.footerText}</p>
+          <a href="#contact" className={`${cta} mt-6 h-auto min-h-13 whitespace-normal text-center`}>{ui.bookCta}<ArrowRight className="size-4 shrink-0" aria-hidden /></a>
+        </div>
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-lg font-semibold">{clinic.name}</p>
           <p className="text-ink-muted">

@@ -1,5 +1,5 @@
 // French copy, same shape as the English copy in ./clinic.ts.
-import type { Content } from "./clinic";
+import { akReferences, type Content } from "./clinic";
 
 export const fr: Content = {
   lang: "fr",
@@ -21,7 +21,7 @@ export const fr: Content = {
     callNow: "Appeler",
   },
   ui: {
-    tagline: "Professionnels de traitement de la douleur de confiance à Montréal depuis 2007",
+    tagline: "Professionnels de confiance du traitement de la douleur à Montréal depuis plus de 20 ans",
     heroTitle: "Libérez-vous de la douleur.",
     heroSubA: "Moins de mal, plus de ",
     heroSubEm: "mouvement",
@@ -60,13 +60,13 @@ export const fr: Content = {
       "Sa conviction est que votre douleur n'est pas aléatoire — c'est un casse-tête qui attend d'être résolu.",
     trusted: "Fiable et certifié",
     firstVisitTitle: "Lors de votre première expérience dans notre clinique, nous allons:",
-    priceEyebrow: "Des tarifs transparents pour des soins de qualité",
+    priceEyebrow: "Des tarifs transparents pour des soins de qualité.",
     priceTitle: "Options de traitement et tarifs",
     initialTitle: "Options de visite initiale",
     recommended: "Recommandé",
     followTitle: "Visites de suivi",
     extraCharges:
-      "Des frais supplémentaires peuvent s'appliquer pour les suppléments, produits naturels ou le taping thérapeutique.",
+      "*Des frais supplémentaires peuvent s'appliquer pour les suppléments, produits naturels ou le taping thérapeutique.",
     insTitle: "Couverture d'assurance",
     insText:
       "Couvert par la plupart des fournisseurs d'assurance santé: Reçus fournis pour l'assurance et les fins d'impôt sur le revenu.",
@@ -76,16 +76,29 @@ export const fr: Content = {
     cancelNote:
       "Votre heure de rendez-vous est réservée spécifiquement pour vous. Il est de votre responsabilité d'arriver à l'heure.",
     formsTitle: "Formulaires nouveaux patients",
-    formsText: "Gagnez du temps lors de votre visite en remplissant vos formulaires à l'avance.",
+    formsText: "Gagnez du temps lors de votre rendez-vous en remplissant vos formulaires à l’avance.",
     formsLink: "Demander les formulaires par courriel",
     formsSubject: "Formulaires nouveaux patients",
     faqTitle: "Questions fréquemment posées",
-    faqText: "Trouvez des réponses aux questions courantes sur nos services",
+    faqText: "Trouvez les réponses aux questions les plus fréquentes sur nos services.",
     contactEyebrow: "Réservez votre consultation",
     contactTitle: "Demandez votre traitement anti-douleur",
     contactText:
       "Nous vous contacterons pour évaluer votre condition et déterminer s'il y a une compatibilité.",
     rights: "Tous droits réservés.",
+    doctorName: "Dr Simon Tanguay",
+    doctorRole: "Chiropraticien",
+    visitTitle: "Visitez notre clinique",
+    visitText: "Située au centre-ville de Montréal, avec un accès facile au transport en commun et des stationnements à proximité. Soins offerts en français et en anglais.",
+    mapTitle: "Clinique Chiropratique Atwater sur Google Maps",
+    mapLink: "Obtenir l’itinéraire",
+    references: "Références",
+    previousReview: "Témoignage précédent",
+    nextReview: "Témoignage suivant",
+    reviewLabel: "Témoignages de patients",
+    starLabel: "5 étoiles sur 5",
+    footerTitle: "Prêt à faire le premier pas?",
+    footerText: "Prenez rendez-vous dès aujourd’hui pour une consultation et faites un premier pas vers une vie sans douleur.",
   },
   form: {
     demoStrong: "Formulaire de démonstration — pas encore connecté.",
@@ -174,6 +187,8 @@ export const fr: Content = {
     },
   ],
   testimonials: [
+    { title: "JE PEUX BOUGER!", quote: "J’ai souffert pendant des semaines sans pouvoir bouger le cou. Une seule séance avec lui et JE PEUX BOUGER… Est-ce que je recommande Simon Tanguay? À 1000 % OUI!", name: "Naomi R.", role: "" },
+    { title: "Un soulagement durable", quote: "Après avoir essayé de nombreux traitements pour mes douleurs au dos, je peux affirmer qu’il est le meilleur spécialiste que j’ai consulté jusqu’ici. Ses compétences diagnostiques sont exceptionnelles et ses traitements m’ont apporté un soulagement durable, alors que rien d’autre ne fonctionnait.", name: "Maria S.", role: "" },
     {
       title: "Je n'ai plus mal!",
       quote:
@@ -210,7 +225,7 @@ export const fr: Content = {
     "Dr. Simon croit en l'autonomisation réelle du patient — travailler avec vous pour découvrir et traiter pourquoi votre douleur persiste et vous fournir les outils dont vous avez besoin pour progresser et maintenir vos progrès.",
   ],
   credentials: [
-    { code: "ICAK", name: "International College of Applied Kinesiology" },
+    { code: "ICAK", name: "Collège international de kinésiologie appliquée" },
     { code: "ACC", name: "Association chiropratique canadienne" },
     { code: "ACQ", name: "Association des chiropraticiens du Québec" },
     { code: "OCQ", name: "Ordre des chiropraticiens du Québec" },
@@ -223,30 +238,21 @@ export const fr: Content = {
   ],
   initialVisits: [
     {
-      title: "Séance initiale",
-      duration: "60 minutes",
-      price: "240 $",
-      recommended: false,
-      items: [
-        { label: "Historique médical et création de dossier", price: "120 $" },
-        { label: "Examen physique et traitement d'essai", price: "120 $" },
-      ],
-    },
-    {
-      title: "Séance initiale complète",
-      duration: "90 minutes",
-      price: "360 $",
+      title: "Examen en 8 étapes et traitement anti-douleur",
+      duration: "75 minutes",
+      price: "295 $",
       recommended: true,
       items: [
-        { label: "Historique médical et création de dossier", price: "120 $" },
-        { label: "Examen physique complet", price: "120 $" },
-        { label: "Traitement complet", price: "120 $" },
+        { label: "Historique médical et ouverture du dossier", price: "95 $" },
+        { label: "Examen physique complet", price: "70 $" },
+        { label: "Traitement complet", price: "130 $" },
       ],
     },
   ],
   followUps: [
-    { label: "Traitement court", duration: "30 minutes", price: "120 $" },
-    { label: "Traitement long", duration: "60 minutes", price: "240 $" },
+    { label: "Traitement de suivi", duration: "30 minutes", price: "130 $" },
+    { label: "Traitement prolongé", duration: "45 minutes", price: "180 $" },
+    { label: "Traitement complet", duration: "60 minutes", price: "240 $" },
   ],
   cancellation: [
     "Les absences sans préavis",
@@ -281,7 +287,8 @@ export const fr: Content = {
     },
     {
       q: "Qu'est-ce que la kinésiologie appliquée?",
-      a: "La kinésiologie appliquée (KA) a été développée par Dr. George Goodheart en 1964. Elle combine les principes de la chiropractie, ostéopathie, physiothérapie, nutrition et thérapie manuelle pour aider les praticiens à traiter les conditions tenaces et complexes. En défiant votre corps et en observant sa rétroaction en temps réel à travers les tests musculaires manuels et les réponses des points de douleur, les praticiens décodent les signaux de votre corps pour identifier les facteurs de stress cachés dans trois domaines clés: mécanique, chimique et émotionnel. Une fois la source identifiée, des corrections précises et spécifiques au corps sont appliquées. Les progrès sont ensuite suivis durant chaque séance à travers les tests musculaires manuels et les réponses des points de douleur—assurant l'efficacité du traitement.",
+      a: "La kinésiologie appliquée (KA) a été développée par le Dr George Goodheart en 1964¹. Elle combine les principes de la chiropratique, de l’ostéopathie, de la physiothérapie, de la nutrition et de la thérapie manuelle pour aider à traiter les problèmes tenaces et complexes¹².\n\nComment fonctionne la KA\n\nEn sollicitant le corps et en observant sa rétroaction en temps réel par les tests musculaires manuels² et les réactions aux points douloureux (comme le signe du sursaut documenté⁵), les praticiens identifient les facteurs de stress cachés dans trois domaines clés³ :\n\nMécanique – Dysfonctionnements des muscles, ligaments, tendons, articulations, os, peau et nerfs\nChimique – Inflammation, sensibilités alimentaires ou déséquilibres nutritionnels\nÉmotionnel – Stress au travail, tensions quotidiennes ou tensions non résolues\n\nUne fois la source identifiée, des corrections précises et adaptées au corps sont appliquées. Les progrès sont suivis à chaque séance par les tests musculaires manuels² et les réactions aux points douloureux⁴, afin d’assurer l’efficacité du traitement.",
+      references: akReferences,
     },
   ],
 };

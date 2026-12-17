@@ -105,7 +105,7 @@ export function ParallaxImage({
         height={height}
         {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
         style={{ transform: `scale(${scale})` }}
-        className={`h-full w-full object-cover will-change-transform ${imgClassName}`}
+        className={`photo-drift h-full w-full object-cover will-change-transform ${imgClassName}`}
       />
     </div>
   );
@@ -155,7 +155,7 @@ export function Reveal({
     if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
 
     el.style.opacity = "0";
-    el.style.transform = "translate3d(0, 28px, 0)";
+    el.style.transform = "translate3d(0, 60px, 0)";
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;

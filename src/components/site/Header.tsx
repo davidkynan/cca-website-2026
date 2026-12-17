@@ -6,7 +6,7 @@ import logo from "@/assets/logoAtwater_big.asset.json";
 import { onScrollFrame } from "@/components/site/motion";
 import { clinic, type Content } from "@/lib/clinic";
 
-const sectionIds = ["services", "testimonials", "about", "pricing", "faq", "contact"] as const;
+const sectionIds = ["services", "testimonials", "about", "pricing", "contact", "faq"] as const;
 
 export function Header({ c }: { c: Content }) {
   const [open, setOpen] = useState(false);
@@ -100,7 +100,7 @@ export function Header({ c }: { c: Content }) {
         <nav
           id="mobile-menu"
           aria-label={c.nav.label}
-          className="border-t border-border bg-background px-5 py-3 min-[900px]:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background px-5 py-3 shadow-soft min-[900px]:hidden"
         >
           <ul className="mx-auto grid max-w-6xl gap-1">
             {links.map((l) => (

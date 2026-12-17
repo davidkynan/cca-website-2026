@@ -17,6 +17,9 @@
 - [x] Check uploaded edits and provide a spacing estimate with a before screenshot (before making those edits)
 - [x] Confirm how visible the current motion is
 - [x] Change years of service to 20+ in both languages and verify
-- [ ] Apply ready uploaded edits — waiting on approval after requested estimate
+- [x] Apply relevant uploaded edits: spacing, statistics size, pricing, text carousel, map, section order, FAQ paragraphs/references and footer CTA
 - [ ] Complete FAQ answers/references — waiting on the Google Doc link
-- [ ] Questionnaire link, video carousel and replacement portraits — waiting on supplied content
+- [ ] Questionnaire link and video carousel — waiting on supplied content; unrelated portrait requests skipped
+- [x] Apply only edits relevant to this page; skip other-page photo requests and already-correct French controls
+- [x] Add visible continuous photo movement and verify reduced-motion behaviour
+- [x] Verify the top line says “FOR OVER 20 YEARS” instead of “SINCE 2007”

@@ -82,6 +82,8 @@ const steps = [
 ];
 
 const testimonials = [
+  { title: "I CAN MOVE!", quote: "I suffered for weeks not being able to move my neck. One session with him and I CAN MOVE… Do I recommend Simon Tanguay? 1000% YES!", name: "Naomi R.", role: "" },
+  { title: "Lasting relief", quote: "After trying numerous treatments for my back pain, I can confidently say that he stands out as the best specialist I have seen so far. His diagnostic skills are exceptional, and his treatments have provided lasting relief when nothing else worked.", name: "Maria S.", role: "" },
   {
     title: "I'm Out of Pain!",
     quote:
@@ -135,31 +137,22 @@ const firstVisit = [
 
 const initialVisits = [
   {
-    title: "Initial Session",
-    duration: "60 minutes",
-    price: "$240",
-    recommended: false,
-    items: [
-      { label: "Medical History & File Setup", price: "$120" },
-      { label: "Physical Examination & Test Treatment", price: "$120" },
-    ],
-  },
-  {
-    title: "Complete Initial Session",
-    duration: "90 minutes",
-    price: "$360",
+    title: "8-Step Exam & Pain-Relief Treatment",
+    duration: "75 minutes",
+    price: "$295",
     recommended: true,
     items: [
-      { label: "Medical History & File Setup", price: "$120" },
-      { label: "Complete Physical Exam", price: "$120" },
-      { label: "Full Treatment", price: "$120" },
+      { label: "Medical History & File Setup", price: "$95" },
+      { label: "Complete Physical Exam", price: "$70" },
+      { label: "Full Treatment", price: "$130" },
     ],
   },
 ];
 
 const followUps = [
-  { label: "Short Treatment", duration: "30 minutes", price: "$120" },
-  { label: "Long Treatment", duration: "60 minutes", price: "$240" },
+  { label: "Follow-up Treatment", duration: "30 minutes", price: "$130" },
+  { label: "Extended Treatment", duration: "45 minutes", price: "$180" },
+  { label: "Complete Treatment", duration: "60 minutes", price: "$240" },
 ];
 
 const cancellation = [
@@ -170,7 +163,15 @@ const cancellation = [
 
 const insurers = ["Desjardins", "Manulife", "Blue Cross", "Sun Life", "Canada Life"];
 
-const faqs = [
+export const akReferences = [
+  "Gin RH, Green BN. George Goodheart, Jr., D.C., and a history of applied kinesiology. J Manipulative Physiol Ther. 1997;20(5):331-7.",
+  "Cuthbert SC, Goodheart GJ. On the reliability and validity of manual muscle testing: a literature review. Chiropractic & Osteopathy. 2007;15:4.",
+  "Rosner AL, Cuthbert SC. Applied kinesiology: Distinctions in its definition and interpretation. J Bodyw Mov Ther. 2012;16(4):464-487.",
+  "Conable KM. Intraexaminer comparison of applied kinesiology manual muscle testing of varying durations: a pilot study. J Chiropr Med. 2010;9(1):3-10.",
+  "Simons DG, Travell JG, Simons LS. Travell & Simons’ Myofascial Pain and Dysfunction: The Trigger Point Manual. Baltimore: Williams & Wilkins; 1999.",
+];
+
+const faqs: { q: string; a: string; references?: string[] }[] = [
   {
     q: "Why am I still in pain?",
     a: "Pain is your body's warning that something isn't working properly. Here's what actually happens when you get hurt: Your body doesn't completely heal injuries—it patches them with scar tissue, then creates workarounds to keep you moving pain-free. This masks the real problem. When you first get injured, your body is remarkably good at compensating. It alters your movement patterns and recruits different muscles to take over for the damaged ones. This keeps you pain-free initially, but the original problem remains—it's just hidden. The problem with compensation: Your body can only maintain these workarounds for so long. Eventually, it exhausts its ability to compensate. When these backup systems fail, chronic pain emerges—sometimes in a completely different location from the original injury.",
@@ -197,7 +198,8 @@ const faqs = [
   },
   {
     q: "What is Applied Kinesiology?",
-    a: "Applied Kinesiology (AK) was developed by Dr. George Goodheart in 1964. It combines principles from chiropractic, osteopathy, physiotherapy, nutrition, and manual therapy to help practitioners address stubborn, complex conditions. By challenging your body and observing its real-time feedback through manual muscle testing and pain point responses, practitioners decode your body's signals to identify hidden stressors in three key areas: Mechanical, Chemical, and Emotional. Once the source is identified, precise, body-specific corrections are applied. Progress is then tracked during each session through manual muscle testing and pain point responses—ensuring treatment efficiency.",
+    a: "Applied Kinesiology (AK) was developed by Dr. George Goodheart in 1964¹. It combines principles from chiropractic, osteopathy, physiotherapy, nutrition, and manual therapy to help practitioners address stubborn, complex conditions¹².\n\nHow AK Works\n\nBy challenging your body and observing its real-time feedback through manual muscle testing² and pain point responses (such as the well-documented jump sign⁵), practitioners decode your body’s signals to identify hidden stressors in three key areas³:\n\nMechanical – Dysfunction in muscles, ligaments, tendons, joints, bones, skin, and nerves\nChemical – Factors such as inflammation, food sensitivities, or nutritional imbalances\nEmotional – Work stress, daily strain, or unresolved tension\n\nOnce the source is identified, precise, body-specific corrections are applied. Progress is then tracked during each session through manual muscle testing² and pain point responses⁴—ensuring treatment efficiency.",
+    references: akReferences,
   },
 ];
 
@@ -221,7 +223,7 @@ export const en = {
     callNow: "Call Now",
   },
   ui: {
-    tagline: "Montreal's trusted pain treatment professionals since 2007",
+    tagline: "Montreal's trusted pain treatment professionals for over 20 years",
     heroTitle: "Break free from pain.",
     heroSubA: "Hurt less, ",
     heroSubEm: "move",
@@ -265,7 +267,7 @@ export const en = {
     recommended: "Recommended",
     followTitle: "Follow-up Visits",
     extraCharges:
-      "Additional charges may apply for supplements, natural products, or therapeutic taping.",
+      "*Additional charges may apply for supplements, natural products, or therapeutic taping.",
     insTitle: "Insurance Coverage",
     insText:
       "Covered by most health insurance providers: Receipts provided for insurance and income tax purposes.",
@@ -284,6 +286,19 @@ export const en = {
     contactTitle: "Request your pain-relief treatment",
     contactText: "We will contact you to assess your condition and determine if there is a fit.",
     rights: "All rights reserved.",
+    doctorName: "Dr. Simon Tanguay",
+    doctorRole: "Chiropractor",
+    visitTitle: "Visit Our Clinic",
+    visitText: "Located in downtown Montreal with easy access to public transit and nearby parking. Care is available in English and French.",
+    mapTitle: "Clinique Chiropratique Atwater on Google Maps",
+    mapLink: "Get directions",
+    references: "References",
+    previousReview: "Previous testimonial",
+    nextReview: "Next testimonial",
+    reviewLabel: "Patient testimonials",
+    starLabel: "5 out of 5 stars",
+    footerTitle: "Ready to Start?",
+    footerText: "Book your consultation today and begin your journey to pain-free living.",
   },
   form: {
     demoStrong: "Demo form — not connected yet.",
