@@ -33,6 +33,7 @@ export const fr: Content = {
       "Le Dr Simon Tanguay traitant le bas du dos d'un patient",
       "Le Dr Simon Tanguay traitant le cou d'une patiente allongée sur la table",
       "Le Dr Simon Tanguay travaillant le cou et les épaules d'un patient assis",
+      "Le Dr Simon Tanguay souriant pendant un traitement",
     ],
     statsLabel: "Une expérience sur laquelle vous pouvez compter",
     condEyebrow: "Conditions que nous traitons",
@@ -53,7 +54,7 @@ export const fr: Content = {
       "Lisez de vrais avis de patients montréalais qui ont obtenu des résultats durables à la Clinique Chiropratique Atwater.",
     aboutEyebrow: "Chiropraticien",
     aboutTitle: "Rencontrez Dr. Simon Tanguay",
-    portraitAlt: "Le Dr Simon Tanguay souriant pendant un traitement",
+    portraitAlt: "Portrait du Dr Simon Tanguay en sarrau blanc, bras croisés, à la clinique",
     quote:
       "Sa conviction est que votre douleur n'est pas aléatoire — c'est un casse-tête qui attend d'être résolu.",
     trusted: "Fiable et certifié",

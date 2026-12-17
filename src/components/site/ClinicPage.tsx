@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 
 import assessment from "@/assets/clinic-assessment.asset.json";
 import back from "@/assets/clinic-back.asset.json";
-import portrait from "@/assets/clinic-doctor.asset.json";
+import smiling from "@/assets/clinic-doctor.asset.json";
 import heroPhoto from "@/assets/clinic-hero.asset.json";
 import neck from "@/assets/clinic-neck.asset.json";
 import shoulders from "@/assets/clinic-shoulders.asset.json";
+import portrait from "@/assets/simon-portrait.asset.json";
 import { BookingForm } from "@/components/site/BookingForm";
 import { Header } from "@/components/site/Header";
 import {
@@ -185,8 +186,8 @@ export function ClinicPage({ c }: { c: Content }) {
               ))}
             </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              {[back, neck, shoulders].map((photo, i) => (
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[back, neck, shoulders, smiling].map((photo, i) => (
                 <img
                   key={photo.url}
                   src={photo.url}
@@ -194,7 +195,7 @@ export function ClinicPage({ c }: { c: Content }) {
                   width={1600}
                   height={1067}
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-3xl object-cover sm:aspect-square"
+                  className={`aspect-[4/3] w-full rounded-3xl object-cover sm:aspect-square ${i === 3 ? "object-[72%_center]" : ""}`}
                 />
               ))}
             </div>
@@ -273,9 +274,9 @@ export function ClinicPage({ c }: { c: Content }) {
                 src={portrait.url}
                 alt={ui.portraitAlt}
                 width={1600}
-                height={1067}
+                height={1600}
                 loading="lazy"
-                className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-[72%_center] shadow-soft"
+                className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top shadow-soft"
               />
               <h3 className="mt-8 text-xl font-semibold">{ui.trusted}</h3>
               <ul className="mt-4 grid gap-3 text-sm">
