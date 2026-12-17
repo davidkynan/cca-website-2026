@@ -339,24 +339,22 @@ export function ClinicPage({ c }: { c: Content }) {
               <blockquote className="mt-8 border-l-2 border-brand pl-5 font-display text-2xl italic">
                 {ui.quote}
               </blockquote>
-
-              <div className="mt-10 rounded-3xl bg-secondary p-7 sm:p-8">
-                <h3 className="text-xl font-semibold">
-                  {ui.firstVisitTitle}
-                </h3>
-                <ol className="mt-5 grid gap-4">
-                  {firstVisit.map((item, i) => (
-                    <li key={item} className="flex gap-4">
-                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                        {i + 1}
-                      </span>
-                      <span className="pt-1">{item}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
             </div>
           </div>
+
+          <Reveal className="mt-14 rounded-3xl bg-secondary p-7 text-center sm:p-10">
+            <h3 className="text-2xl font-semibold text-balance">{ui.firstVisitTitle}</h3>
+            <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {firstVisit.map((item, i) => (
+                <li key={item} className="flex flex-col items-center gap-4">
+                  <span className="grid size-12 place-items-center rounded-full bg-primary font-display text-xl font-semibold text-primary-foreground">
+                    {i + 1}
+                  </span>
+                  <span className="max-w-xs text-balance">{item}</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </section>
 
         {/* Pricing */}
