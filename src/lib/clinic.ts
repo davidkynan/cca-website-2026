@@ -228,7 +228,7 @@ export const en = {
     heroSubB: " more.",
     heroText:
       "Modern, evidence-based treatment approaches integrating Modern Chiropractic, Biomechanics and Applied Kinesiology to accelerate your pain relief and get you back to living your best life.",
-    bookCta: "Book Your Consultation",
+    bookCta: "Book Your Pain-Relief Treatment",
     heroAlt: "Dr. Simon Tanguay stretching a smiling patient's shoulders in the clinic",
     assessAlt: "Dr. Simon Tanguay testing a patient's shoulder and arm on a treatment table",
     galleryAlts: [

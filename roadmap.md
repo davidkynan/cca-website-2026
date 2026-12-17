@@ -10,3 +10,4 @@
 - [x] Bio photo: smaller and placed under the "Meet Dr. Simon Tanguay" heading
 - [x] Stats (18+, 4500+, 3, 96%) shown as four boxes
 - [x] First-visit steps (1–4) centred
+- [x] All booking buttons read "Book Your Pain-Relief Treatment"

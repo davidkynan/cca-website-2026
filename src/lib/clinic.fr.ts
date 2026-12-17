@@ -28,7 +28,7 @@ export const fr: Content = {
     heroSubB: ".",
     heroText:
       "Approches de traitement modernes et basées sur des preuves intégrant la chiropractie moderne, la biomécanique et la kinésiologie appliquée pour accélérer votre soulagement de la douleur et vous permettre de retrouver votre meilleure vie.",
-    bookCta: "Réservez votre consultation",
+    bookCta: "Réservez votre traitement anti-douleur",
     heroAlt: "Le Dr Simon Tanguay étirant les épaules d'une patiente souriante à la clinique",
     assessAlt: "Le Dr Simon Tanguay testant l'épaule et le bras d'un patient sur une table de traitement",
     galleryAlts: [
