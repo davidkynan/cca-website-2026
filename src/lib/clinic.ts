@@ -216,6 +216,8 @@ export const en = {
     faq: "FAQ",
     contact: "Contact",
     label: "Sections",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     callNow: "Call Now",
   },
   ui: {
@@ -232,7 +234,6 @@ export const en = {
     galleryAlts: [
       "Dr. Simon Tanguay treating a patient's lower back",
       "Dr. Simon Tanguay treating a patient's neck as she lies on the table",
-      "Dr. Simon Tanguay working on a seated patient's neck and shoulders",
       "Dr. Simon Tanguay smiling while treating a patient",
     ],
     statsLabel: "Experience you can count on",

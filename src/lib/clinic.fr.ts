@@ -16,6 +16,8 @@ export const fr: Content = {
     faq: "FAQ",
     contact: "Contact",
     label: "Sections",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
     callNow: "Appeler",
   },
   ui: {
@@ -32,7 +34,6 @@ export const fr: Content = {
     galleryAlts: [
       "Le Dr Simon Tanguay traitant le bas du dos d'un patient",
       "Le Dr Simon Tanguay traitant le cou d'une patiente allongée sur la table",
-      "Le Dr Simon Tanguay travaillant le cou et les épaules d'un patient assis",
       "Le Dr Simon Tanguay souriant pendant un traitement",
     ],
     statsLabel: "Une expérience sur laquelle vous pouvez compter",
