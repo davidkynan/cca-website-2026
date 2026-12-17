@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Each language is its own route (`/` English, `/fr` French) rendering the shared `ClinicPage` with a content object; all copy lives in `src/lib/clinic.ts` and `src/lib/clinic.fr.ts` (same `Content` shape). Why: both languages stay crawlable and in sync.
+- Saved or submitted data goes through one module per feature so it can move to Lovable Cloud later; the booking form is a labelled demo until then.

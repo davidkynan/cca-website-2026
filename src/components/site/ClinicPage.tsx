@@ -1,0 +1,511 @@
+import { ArrowRight, Check, Mail, MapPin, Phone, Quote } from "lucide-react";
+import type { ReactNode } from "react";
+
+import assessment from "@/assets/clinic-assessment.asset.json";
+import back from "@/assets/clinic-back.asset.json";
+import portrait from "@/assets/clinic-doctor.asset.json";
+import heroPhoto from "@/assets/clinic-hero.asset.json";
+import neck from "@/assets/clinic-neck.asset.json";
+import shoulders from "@/assets/clinic-shoulders.asset.json";
+import { BookingForm } from "@/components/site/BookingForm";
+import { Header } from "@/components/site/Header";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { clinic, type Content } from "@/lib/clinic";
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-brand">{children}</p>
+  );
+}
+
+const cta =
+  "inline-flex h-13 items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-brand-foreground transition-colors hover:bg-brand/90";
+
+function initials(name: string) {
+  return name
+    .split(/[\s-]+/)
+    .map((part) => part.charAt(0))
+    .filter((_, i, all) => i === 0 || i === all.length - 1)
+    .join("")
+    .toUpperCase();
+}
+
+export function ClinicPage({ c }: { c: Content }) {
+  const {
+    ui,
+    stats,
+    conditions,
+    factors,
+    services,
+    steps,
+    testimonials,
+    bio,
+    credentials,
+    firstVisit,
+    initialVisits,
+    followUps,
+    cancellation,
+    insurers,
+    faqs,
+  } = c;
+  return (
+    <div id="top" className="min-h-screen">
+      <Header c={c} />
+
+      <main>
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-secondary">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+            <div>
+              <Eyebrow>{ui.tagline}</Eyebrow>
+              <h1 className="text-5xl leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-7xl">
+                {ui.heroTitle}
+              </h1>
+              <p className="mt-4 font-display text-3xl sm:text-4xl">
+                {ui.heroSubA}
+                <em className="text-brand">{ui.heroSubEm}</em>
+                {ui.heroSubB}
+              </p>
+              <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+                {ui.heroText}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a href="#contact" className={cta}>
+                  {ui.bookCta}
+                  <ArrowRight className="size-4" aria-hidden />
+                </a>
+                <a
+                  href={clinic.phoneHref}
+                  className="inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline"
+                >
+                  <Phone className="size-4" aria-hidden />
+                  {clinic.phone}
+                </a>
+              </div>
+            </div>
+            <img
+              src={heroPhoto.url}
+              alt={ui.heroAlt}
+              width={1600}
+              height={1067}
+              fetchPriority="high"
+              className="aspect-[3/2] w-full rounded-[2.5rem] object-cover object-[60%_center] shadow-soft lg:aspect-[4/5]"
+            />
+          </div>
+        </section>
+
+        {/* Stats */}
+        <section aria-label={ui.statsLabel} className="bg-ink text-ink-foreground">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 lg:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse gap-1">
+                <dt className="text-sm text-ink-muted">{s.label}</dt>
+                <dd className="font-display text-4xl font-semibold sm:text-5xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* Conditions */}
+        <section className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+            <div>
+              <Eyebrow>{ui.condEyebrow}</Eyebrow>
+              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.condTitle}</h2>
+              <img
+                src={assessment.url}
+                alt={ui.assessAlt}
+                width={1600}
+                height={900}
+                loading="lazy"
+                className="mt-8 aspect-[4/3] w-full rounded-3xl object-cover"
+              />
+            </div>
+            <ul className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2">
+              {conditions.map((c, i) => (
+                <li key={c.title} className="bg-card p-7">
+                  <span className="font-display text-sm text-brand">0{i + 1}</span>
+                  <h3 className="mt-2 text-2xl font-semibold">{c.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="bg-secondary">
+          <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+              <div>
+                <Eyebrow>{ui.svcEyebrow}</Eyebrow>
+                <h2 className="text-4xl font-semibold text-balance sm:text-5xl">
+                  {ui.svcTitle}
+                </h2>
+              </div>
+              <div>
+                <p className="text-lg text-muted-foreground">
+                  {ui.svcIntro}
+                </p>
+                <ul className="mt-6 grid gap-4">
+                  {factors.map((f) => (
+                    <li key={f.title} className="flex gap-3">
+                      <Check className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
+                      <span>
+                        <strong>{f.title}</strong> — {f.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <h3 className="mt-16 text-2xl font-semibold">{ui.svcHeading}</h3>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {services.map((s) => (
+                <article key={s.title} className="flex flex-col rounded-3xl bg-card p-7 sm:p-8">
+                  <h4 className="font-display text-2xl font-semibold">{s.title}</h4>
+                  <p className="mt-3 text-muted-foreground">{s.text}</p>
+                  <ul className="mt-6 flex flex-wrap gap-2 pt-2">
+                    {s.benefits.map((b) => (
+                      <li
+                        key={b}
+                        className="rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium text-accent-foreground"
+                      >
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+              {[back, neck, shoulders].map((photo, i) => (
+                <img
+                  key={photo.url}
+                  src={photo.url}
+                  alt={ui.galleryAlts[i] ?? ""}
+                  width={1600}
+                  height={1067}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-3xl object-cover sm:aspect-square"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <div className="max-w-3xl">
+            <Eyebrow>{ui.stepsEyebrow}</Eyebrow>
+            <h2 className="text-4xl font-semibold text-balance sm:text-5xl">
+              {ui.stepsTitle}
+            </h2>
+            <p className="mt-5 text-lg text-muted-foreground">
+              {ui.stepsText}
+            </p>
+          </div>
+          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-primary pt-6">
+                <span className="font-display text-6xl font-semibold text-primary/25">{i + 1}</span>
+                <h3 className="mt-3 text-2xl font-semibold">{s.title}</h3>
+                <p className="mt-2 text-muted-foreground">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-wrap items-center gap-5">
+            <p className="font-display text-2xl">{ui.ready}</p>
+            <a href="#contact" className={cta}>
+              {ui.bookTreatment}
+            </a>
+          </div>
+        </section>
+
+        {/* Testimonials */}
+        <section id="testimonials" className="bg-ink text-ink-foreground">
+          <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+            <div className="max-w-3xl">
+              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.testTitle}</h2>
+              <p className="mt-5 text-lg text-ink-muted">
+                {ui.testText}
+              </p>
+            </div>
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              {testimonials.map((t) => (
+                <figure
+                  key={t.name}
+                  className="flex flex-col rounded-3xl border border-ink-foreground/15 p-7 sm:p-8"
+                >
+                  <Quote className="size-7 text-ink-muted" aria-hidden />
+                  <h3 className="mt-4 text-2xl font-semibold">{t.title}</h3>
+                  <blockquote className="mt-3 grow text-ink-muted">“{t.quote}”</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3">
+                    <span
+                      aria-hidden
+                      className="grid size-11 shrink-0 place-items-center rounded-full bg-ink-foreground text-sm font-semibold text-ink"
+                    >
+                      {initials(t.name)}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{t.name}</span>
+                      <span className="block text-sm text-ink-muted">{t.role}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
+            <div>
+              <img
+                src={portrait.url}
+                alt={ui.portraitAlt}
+                width={1600}
+                height={1067}
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-[72%_center] shadow-soft"
+              />
+              <h3 className="mt-8 text-xl font-semibold">{ui.trusted}</h3>
+              <ul className="mt-4 grid gap-3 text-sm">
+                {credentials.map((c) => (
+                  <li key={c.code} className="flex gap-3">
+                    <span className="w-12 shrink-0 font-semibold text-brand">{c.code}</span>
+                    <span className="text-muted-foreground">{c.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <Eyebrow>{ui.aboutEyebrow}</Eyebrow>
+              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.aboutTitle}</h2>
+              <div className="mt-6 grid gap-4 text-lg text-muted-foreground">
+                {bio.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <blockquote className="mt-8 border-l-2 border-brand pl-5 font-display text-2xl italic">
+                {ui.quote}
+              </blockquote>
+
+              <div className="mt-10 rounded-3xl bg-secondary p-7 sm:p-8">
+                <h3 className="text-xl font-semibold">
+                  {ui.firstVisitTitle}
+                </h3>
+                <ol className="mt-5 grid gap-4">
+                  {firstVisit.map((item, i) => (
+                    <li key={item} className="flex gap-4">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                        {i + 1}
+                      </span>
+                      <span className="pt-1">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="bg-secondary">
+          <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+            <Eyebrow>{ui.priceEyebrow}</Eyebrow>
+            <h2 className="text-4xl font-semibold sm:text-5xl">{ui.priceTitle}</h2>
+
+            <h3 className="mt-12 text-2xl font-semibold">{ui.initialTitle}</h3>
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {initialVisits.map((v) => (
+                <article
+                  key={v.title}
+                  className={
+                    v.recommended
+                      ? "rounded-3xl bg-primary p-7 text-primary-foreground sm:p-8"
+                      : "rounded-3xl bg-card p-7 sm:p-8"
+                  }
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 className="font-display text-2xl font-semibold">{v.title}</h4>
+                      <p className="mt-1 text-sm opacity-75">{v.duration}</p>
+                    </div>
+                    {v.recommended ? (
+                      <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+                        {ui.recommended}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-6 font-display text-5xl font-semibold">{v.price}</p>
+                  <ul className="mt-6 grid gap-3 border-t border-current/15 pt-6">
+                    {v.items.map((item) => (
+                      <li key={item.label} className="flex justify-between gap-4">
+                        <span>{item.label}</span>
+                        <span className="shrink-0 font-semibold">{item.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              <article className="rounded-3xl bg-card p-7 sm:p-8">
+                <h3 className="text-2xl font-semibold">{ui.followTitle}</h3>
+                <ul className="mt-5 grid gap-4">
+                  {followUps.map((f) => (
+                    <li key={f.label} className="flex items-baseline justify-between gap-4">
+                      <span>
+                        <span className="font-semibold">{f.label}</span>
+                        <span className="text-muted-foreground"> — {f.duration}</span>
+                      </span>
+                      <span className="shrink-0 font-display text-2xl font-semibold">
+                        {f.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-sm text-muted-foreground">
+                  {ui.extraCharges}
+                </p>
+              </article>
+
+              <article className="rounded-3xl bg-card p-7 sm:p-8">
+                <h3 className="text-2xl font-semibold">{ui.insTitle}</h3>
+                <p className="mt-3 text-muted-foreground">
+                  {ui.insText}
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {[...insurers, ui.manyMore].map((name) => (
+                    <li key={name} className="rounded-full border border-border px-3.5 py-1.5 text-sm">
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              <article className="rounded-3xl border border-border p-7 sm:p-8">
+                <h3 className="text-2xl font-semibold">{ui.cancelTitle}</h3>
+                <p className="mt-3 text-muted-foreground">
+                  {ui.cancelIntro}
+                </p>
+                <ul className="mt-4 grid list-disc gap-1.5 pl-5">
+                  {cancellation.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-muted-foreground">
+                  {ui.cancelNote}
+                </p>
+              </article>
+              <article className="rounded-3xl border border-border p-7 sm:p-8">
+                <h3 className="text-2xl font-semibold">{ui.formsTitle}</h3>
+                <p className="mt-3 text-muted-foreground">
+                  {ui.formsText}
+                </p>
+                <a
+                  href={`mailto:${clinic.email}?subject=${encodeURIComponent(ui.formsSubject)}`}
+                  className="mt-5 inline-flex items-center gap-2 font-semibold underline underline-offset-4"
+                >
+                  <Mail className="size-4" aria-hidden />
+                  {ui.formsLink}
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
+            <div>
+              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.faqTitle}</h2>
+              <p className="mt-5 text-lg text-muted-foreground">
+                {ui.faqText}
+              </p>
+            </div>
+            <Accordion type="single" collapsible className="w-full">
+              {faqs.map((f) => (
+                <AccordionItem key={f.q} value={f.q}>
+                  <AccordionTrigger className="py-5 text-left font-display text-xl font-semibold">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="bg-primary text-primary-foreground">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
+            <div className="min-w-0">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-75">
+                {ui.contactEyebrow}
+              </p>
+              <h2 className="text-4xl font-semibold text-balance sm:text-5xl">
+                {ui.contactTitle}
+              </h2>
+              <p className="mt-5 text-lg opacity-85">
+                {ui.contactText}
+              </p>
+              <ul className="mt-10 grid gap-5 text-lg">
+                <li>
+                  <a href={clinic.phoneHref} className="flex items-center gap-3 hover:underline">
+                    <Phone className="size-5 shrink-0" aria-hidden />
+                    {clinic.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${clinic.email}`}
+                    className="flex items-center gap-3 break-all hover:underline"
+                  >
+                    <Mail className="size-5 shrink-0" aria-hidden />
+                    {clinic.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={clinic.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-start gap-3 hover:underline"
+                  >
+                    <MapPin className="mt-1 size-5 shrink-0" aria-hidden />
+                    {c.address}
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <BookingForm c={c} />
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-display text-lg font-semibold">{clinic.name}</p>
+          <p className="text-ink-muted">
+            © 2026 {clinic.name}. {ui.rights}
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

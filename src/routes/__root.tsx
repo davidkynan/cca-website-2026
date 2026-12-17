@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -81,21 +82,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Clinique Chiropratique Atwater" },
+      { name: "description", content: "Chiropractic care, applied kinesiology and sports therapy in Montreal with Dr. Simon Tanguay." },
+      { name: "author", content: "Clinique Chiropratique Atwater" },
+      { property: "og:title", content: "Clinique Chiropratique Atwater" },
+      { property: "og:description", content: "Chiropractic care, applied kinesiology and sports therapy in Montreal with Dr. Simon Tanguay." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -105,8 +111,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const isFrench = useLocation({ select: (l) => l.pathname === "/fr" || l.pathname === "/fr/" });
   return (
-    <html lang="en">
+    <html lang={isFrench ? "fr" : "en"}>
       <head>
         <HeadContent />
       </head>
