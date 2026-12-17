@@ -78,6 +78,7 @@ export function ParallaxImage({
   className,
   imgClassName = "",
   strength = 28,
+  scale = 1.16,
   priority = false,
 }: {
   src: string;
@@ -87,10 +88,10 @@ export function ParallaxImage({
   className: string;
   imgClassName?: string;
   strength?: number;
+  /** Zoom that hides the frame's edge while the photo drifts: raise it with strength. */
+  scale?: number;
   priority?: boolean;
 }) {
-  // Enough zoom that the drift never shows the frame's edge.
-  const scale = 1.16;
   const { frameRef, layerRef } = useParallax(strength, scale);
   return (
     <div ref={frameRef} className={`overflow-hidden ${className}`}>
@@ -214,4 +215,42 @@ export function CountUp({ value }: { value: string }) {
   }, [value]);
 
   return <span ref={ref}>{value}</span>;
+}
+
+/** Leans its content slightly toward the mouse pointer; still on touch and reduced motion. */
+export function Tilt({
+  children,
+  className = "",
+  max = 5,
+}: {
+  children: ReactNode;
+  className?: string;
+  max?: number;
+}) {
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div
+      className={className}
+      style={{ perspective: "900px" }}
+      onPointerMove={(e) => {
+        const inner = innerRef.current;
+        if (!inner || e.pointerType !== "mouse" || prefersReducedMotion()) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        inner.style.transform = `rotateX(${(-y * max * 2).toFixed(2)}deg) rotateY(${(x * max * 2).toFixed(2)}deg) scale(1.02)`;
+      }}
+      onPointerLeave={() => {
+        if (innerRef.current) innerRef.current.style.transform = "";
+      }}
+    >
+      <div
+        ref={innerRef}
+        className="flex h-full w-full transition-transform duration-200 ease-out will-change-transform"
+      >
+        {children}
+      </div>
+    </div>
+  );
 }

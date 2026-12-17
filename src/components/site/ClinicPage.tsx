@@ -10,7 +10,7 @@ import shoulders from "@/assets/clinic-shoulders.asset.json";
 import portrait from "@/assets/simon-portrait.asset.json";
 import { BookingForm } from "@/components/site/BookingForm";
 import { Header } from "@/components/site/Header";
-import { CountUp, ParallaxImage, ParallaxLayer, Reveal } from "@/components/site/motion";
+import { CountUp, ParallaxImage, ParallaxLayer, Reveal, Tilt } from "@/components/site/motion";
 import {
   Accordion,
   AccordionContent,
@@ -22,6 +22,14 @@ import { clinic, type Content } from "@/lib/clinic";
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-brand">{children}</p>
+  );
+}
+
+function RevealHeading({ children, className }: { children: ReactNode; className: string }) {
+  return (
+    <Reveal>
+      <h2 className={className}>{children}</h2>
+    </Reveal>
   );
 }
 
@@ -100,6 +108,7 @@ export function ClinicPage({ c }: { c: Content }) {
                 </a>
               </div>
             </div>
+            <Tilt max={3}>
             <ParallaxImage
               src={heroPhoto.url}
               alt={ui.heroAlt}
@@ -110,6 +119,7 @@ export function ClinicPage({ c }: { c: Content }) {
               className="aspect-[3/2] w-full rounded-[2.5rem] shadow-soft lg:aspect-[4/5]"
               imgClassName="object-[60%_center]"
             />
+            </Tilt>
           </div>
         </section>
 
@@ -146,7 +156,7 @@ export function ClinicPage({ c }: { c: Content }) {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <Eyebrow>{ui.condEyebrow}</Eyebrow>
-              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.condTitle}</h2>
+              <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.condTitle}</RevealHeading>
               <ParallaxImage
                 src={assessment.url}
                 alt={ui.assessAlt}
@@ -175,9 +185,9 @@ export function ClinicPage({ c }: { c: Content }) {
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
                 <Eyebrow>{ui.svcEyebrow}</Eyebrow>
-                <h2 className="text-4xl font-semibold text-balance sm:text-5xl">
+                <RevealHeading className="text-4xl font-semibold text-balance sm:text-5xl">
                   {ui.svcTitle}
-                </h2>
+                </RevealHeading>
               </div>
               <div>
                 <p className="text-lg text-muted-foreground">
@@ -200,7 +210,8 @@ export function ClinicPage({ c }: { c: Content }) {
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               {services.map((s, i) => (
                 <Reveal key={s.title} delay={(i % 2) * 120} className="flex">
-                <article className="flex w-full flex-col rounded-3xl bg-card p-7 transition-transform duration-300 hover:-translate-y-1 hover:shadow-soft sm:p-8">
+                <Tilt className="flex w-full">
+                <article className="flex w-full flex-col rounded-3xl bg-card p-7 transition-shadow duration-300 hover:shadow-soft sm:p-8">
                   <h4 className="font-display text-2xl font-semibold">{s.title}</h4>
                   <p className="mt-3 text-muted-foreground">{s.text}</p>
                   <ul className="mt-6 flex flex-wrap gap-2 pt-2">
@@ -214,14 +225,15 @@ export function ClinicPage({ c }: { c: Content }) {
                     ))}
                   </ul>
                 </article>
+                </Tilt>
                 </Reveal>
               ))}
             </div>
 
             <div className="mt-5 grid gap-5 sm:grid-cols-3">
               {[back, neck, smiling].map((photo, i) => (
+                <Tilt key={photo.url}>
                 <ParallaxImage
-                  key={photo.url}
                   src={photo.url}
                   alt={ui.galleryAlts[i] ?? ""}
                   width={1600}
@@ -230,8 +242,32 @@ export function ClinicPage({ c }: { c: Content }) {
                   className="aspect-[4/3] w-full rounded-3xl sm:aspect-square"
                   imgClassName={i === 2 ? "object-[72%_center]" : ""}
                 />
+                </Tilt>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Moving photo band */}
+        <section aria-hidden className="relative h-[55vh] min-h-80 overflow-hidden bg-ink text-ink-foreground">
+          <ParallaxImage
+            src={neck.url}
+            alt=""
+            width={1600}
+            height={1067}
+            strength={90}
+            scale={1.45}
+            className="absolute inset-0 opacity-60"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-transparent" />
+          <div className="relative mx-auto flex h-full max-w-6xl items-end px-5 pb-12">
+            <Reveal>
+              <p className="font-display text-4xl font-semibold text-balance sm:text-6xl">
+                {ui.heroSubA}
+                <em className="text-ink-muted">{ui.heroSubEm}</em>
+                {ui.heroSubB}
+              </p>
+            </Reveal>
           </div>
         </section>
 
@@ -239,9 +275,9 @@ export function ClinicPage({ c }: { c: Content }) {
         <section className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
           <div className="max-w-3xl">
             <Eyebrow>{ui.stepsEyebrow}</Eyebrow>
-            <h2 className="text-4xl font-semibold text-balance sm:text-5xl">
+            <RevealHeading className="text-4xl font-semibold text-balance sm:text-5xl">
               {ui.stepsTitle}
-            </h2>
+            </RevealHeading>
             <p className="mt-5 text-lg text-muted-foreground">
               {ui.stepsText}
             </p>
@@ -274,7 +310,7 @@ export function ClinicPage({ c }: { c: Content }) {
           />
           <div className="relative mx-auto max-w-6xl px-5 py-20 lg:py-28">
             <div className="max-w-3xl">
-              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.testTitle}</h2>
+              <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.testTitle}</RevealHeading>
               <p className="mt-5 text-lg text-ink-muted">
                 {ui.testText}
               </p>
@@ -282,7 +318,8 @@ export function ClinicPage({ c }: { c: Content }) {
             <div className="mt-12 grid gap-5 md:grid-cols-2">
               {testimonials.map((t, i) => (
                 <Reveal key={t.name} delay={(i % 2) * 120} className="flex">
-                <figure className="flex w-full flex-col rounded-3xl border border-ink-foreground/15 p-7 sm:p-8">
+                <Tilt className="flex w-full">
+                <figure className="flex w-full flex-col rounded-3xl border border-ink-foreground/15 bg-ink/40 p-7 sm:p-8">
                   <Quote className="size-7 text-ink-muted" aria-hidden />
                   <h3 className="mt-4 text-2xl font-semibold">{t.title}</h3>
                   <blockquote className="mt-3 grow text-ink-muted">“{t.quote}”</blockquote>
@@ -299,6 +336,7 @@ export function ClinicPage({ c }: { c: Content }) {
                     </span>
                   </figcaption>
                 </figure>
+                </Tilt>
                 </Reveal>
               ))}
             </div>
@@ -308,18 +346,20 @@ export function ClinicPage({ c }: { c: Content }) {
         {/* About */}
         <section id="about" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
           <Eyebrow>{ui.aboutEyebrow}</Eyebrow>
-          <h2 className="text-4xl font-semibold sm:text-5xl">{ui.aboutTitle}</h2>
+          <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.aboutTitle}</RevealHeading>
           <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-12 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-16">
             <div>
+              <Tilt className="max-w-[16rem] md:max-w-none">
               <ParallaxImage
                 src={portrait.url}
                 alt={ui.portraitAlt}
                 width={1600}
                 height={1600}
                 strength={16}
-                className="aspect-square w-full max-w-[16rem] rounded-[2rem] shadow-soft md:max-w-none"
+                className="aspect-square w-full rounded-[2rem] shadow-soft"
                 imgClassName="object-top"
               />
+              </Tilt>
               <h3 className="mt-8 text-xl font-semibold">{ui.trusted}</h3>
               <ul className="mt-4 grid gap-3 text-sm">
                 {credentials.map((c) => (
@@ -361,12 +401,13 @@ export function ClinicPage({ c }: { c: Content }) {
         <section id="pricing" className="bg-secondary">
           <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
             <Eyebrow>{ui.priceEyebrow}</Eyebrow>
-            <h2 className="text-4xl font-semibold sm:text-5xl">{ui.priceTitle}</h2>
+            <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.priceTitle}</RevealHeading>
 
             <h3 className="mt-12 text-2xl font-semibold">{ui.initialTitle}</h3>
             <div className="mt-5 grid gap-5 md:grid-cols-2">
               {initialVisits.map((v) => (
                 <Reveal key={v.title} className="flex">
+                <Tilt className="flex w-full">
                 <article
                   className={
                     v.recommended
@@ -395,6 +436,7 @@ export function ClinicPage({ c }: { c: Content }) {
                     ))}
                   </ul>
                 </article>
+                </Tilt>
                 </Reveal>
               ))}
             </div>
@@ -471,7 +513,7 @@ export function ClinicPage({ c }: { c: Content }) {
         <section id="faq" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
             <div>
-              <h2 className="text-4xl font-semibold sm:text-5xl">{ui.faqTitle}</h2>
+              <RevealHeading className="text-4xl font-semibold sm:text-5xl">{ui.faqTitle}</RevealHeading>
               <p className="mt-5 text-lg text-muted-foreground">
                 {ui.faqText}
               </p>
@@ -503,9 +545,9 @@ export function ClinicPage({ c }: { c: Content }) {
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-75">
                 {ui.contactEyebrow}
               </p>
-              <h2 className="text-4xl font-semibold text-balance sm:text-5xl">
+              <RevealHeading className="text-4xl font-semibold text-balance sm:text-5xl">
                 {ui.contactTitle}
-              </h2>
+              </RevealHeading>
               <p className="mt-5 text-lg opacity-85">
                 {ui.contactText}
               </p>

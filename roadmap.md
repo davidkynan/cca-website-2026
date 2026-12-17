@@ -11,3 +11,5 @@
 - [x] Stats (18+, 4500+, 3, 96%) shown as four boxes
 - [x] First-visit steps (1–4) centred
 - [x] All booking buttons read "Book Your Pain-Relief Treatment"
+- [x] More motion: moving photo band and section headings that slide in
+- [x] Photos and cards tilt toward the mouse pointer
