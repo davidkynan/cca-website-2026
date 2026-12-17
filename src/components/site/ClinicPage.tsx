@@ -126,9 +126,12 @@ export function ClinicPage({ c }: { c: Content }) {
             strength={70}
             className="absolute inset-0 opacity-25"
           />
-          <dl className="relative mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-16 lg:grid-cols-4 lg:py-20">
+          <dl className="relative mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-14 sm:gap-5 lg:grid-cols-4 lg:py-20">
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse gap-1">
+              <div
+                key={s.label}
+                className="flex flex-col-reverse gap-2 rounded-3xl border border-ink-foreground/20 bg-ink/60 p-5 text-center backdrop-blur-md sm:p-7"
+              >
                 <dt className="text-sm text-ink-muted">{s.label}</dt>
                 <dd className="font-display text-4xl font-semibold tabular-nums sm:text-6xl">
                   <CountUp value={s.value} />

@@ -8,3 +8,4 @@
 - [x] Header menu that jumps to each section (all screen sizes) with the current section highlighted
 - [x] Parallax and scroll effects
 - [x] Bio photo: smaller and placed under the "Meet Dr. Simon Tanguay" heading
+- [x] Stats (18+, 4500+, 3, 96%) shown as four boxes
