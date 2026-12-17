@@ -10,8 +10,8 @@ export const clinic = {
 };
 
 const stats = [
-  { value: "18+", label: "Years of service" },
-  { value: "4500+", label: "Patients served" },
+  { value: "20+", label: "Years of service" },
+  { value: "8000+", label: "Patients served" },
   { value: "3", label: "Scientific approaches" },
   { value: "96%", label: "Patient satisfaction" },
 ];

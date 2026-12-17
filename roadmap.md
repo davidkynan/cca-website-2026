@@ -8,8 +8,15 @@
 - [x] Header menu that jumps to each section (all screen sizes) with the current section highlighted
 - [x] Parallax and scroll effects
 - [x] Bio photo: smaller and placed under the "Meet Dr. Simon Tanguay" heading
-- [x] Stats (18+, 4500+, 3, 96%) shown as four boxes
+- [x] Stats (20+, 8000+, 3, 96%) shown as four boxes
 - [x] First-visit steps (1–4) centred
 - [x] All booking buttons read "Book Your Pain-Relief Treatment"
 - [x] More motion: moving photo band and section headings that slide in
 - [x] Photos and cards tilt toward the mouse pointer
+- [x] Change Patients served to 8000 in both languages and verify the counter
+- [x] Check uploaded edits and provide a spacing estimate with a before screenshot (before making those edits)
+- [x] Confirm how visible the current motion is
+- [x] Change years of service to 20+ in both languages and verify
+- [ ] Apply ready uploaded edits — waiting on approval after requested estimate
+- [ ] Complete FAQ answers/references — waiting on the Google Doc link
+- [ ] Questionnaire link, video carousel and replacement portraits — waiting on supplied content

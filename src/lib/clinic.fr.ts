@@ -100,8 +100,8 @@ export const fr: Content = {
     orEmail: "ou écrivez à",
   },
   stats: [
-    { value: "18+", label: "Années de service" },
-    { value: "4500+", label: "Patients servis" },
+    { value: "20+", label: "Années de service" },
+    { value: "8000+", label: "Patients servis" },
     { value: "3", label: "Approches scientifiques" },
     { value: "96%", label: "Satisfaction des patients" },
   ],
