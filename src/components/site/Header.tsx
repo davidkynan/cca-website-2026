@@ -42,8 +42,8 @@ export function Header({ c }: { c: Content }) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 lg:px-8 py-3">
         <a href="#top" className="shrink-0" onClick={() => setOpen(false)}>
           <img src={logo.url} alt={clinic.name} width={697} height={277} className="h-11 w-auto" />
         </a>
@@ -59,7 +59,7 @@ export function Header({ c }: { c: Content }) {
               aria-current={active === l.id ? "location" : undefined}
               className={`rounded-full px-3 py-2 transition-colors ${
                 active === l.id
-                  ? "bg-accent text-accent-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "hover:bg-secondary hover:text-brand"
               }`}
             >
@@ -102,7 +102,7 @@ export function Header({ c }: { c: Content }) {
           aria-label={c.nav.label}
           className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background px-5 py-3 shadow-soft min-[900px]:hidden"
         >
-          <ul className="mx-auto grid max-w-6xl gap-1">
+          <ul className="mx-auto grid max-w-7xl gap-1">
             {links.map((l) => (
               <li key={l.id}>
                 <a

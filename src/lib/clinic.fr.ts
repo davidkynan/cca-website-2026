@@ -35,6 +35,7 @@ export const fr: Content = {
       "Le Dr Simon Tanguay traitant le bas du dos d'un patient",
       "Le Dr Simon Tanguay traitant le cou d'une patiente allongée sur la table",
       "Le Dr Simon Tanguay souriant pendant un traitement",
+      "Le Dr Simon Tanguay examinant le cou et les épaules d'un patient assis",
     ],
     statsLabel: "Une expérience sur laquelle vous pouvez compter",
     condEyebrow: "Conditions que nous traitons",

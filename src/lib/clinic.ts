@@ -277,6 +277,7 @@ export const en = {
       "Dr. Simon Tanguay treating a patient's lower back",
       "Dr. Simon Tanguay treating a patient's neck as she lies on the table",
       "Dr. Simon Tanguay smiling while treating a patient",
+      "Dr. Simon Tanguay checking a seated patient's neck and shoulders",
     ],
     statsLabel: "Experience you can count on",
     condEyebrow: "Conditions we treat",

@@ -26,3 +26,4 @@
 - [x] Add all supplied FAQ sections and citations in English and French; check expandable references and mobile layout
 
 - [ ] Clinic approval of medical wording and source accuracy — bibliographies supplied by owner; not individually verified
+- [x] IM8-inspired redesign exploration (this draft): new opening, service cards with photos, review cards, credentials list, pricing panel — awaiting owner comparison before accepting
